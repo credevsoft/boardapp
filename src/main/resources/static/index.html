@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <!--
+    ============================================================
+    게시판 홈 화면의 기본 설정
+    ============================================================
+  -->
+
+  <!--
+    Spring Boot가 루트 주소 /로 요청을 받았을 때 제공하는 첫 화면
+    UTF-8로 한글을 표시하고 화면 너비는 접속 기기의 너비에 맞춤
+  -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>홈 | Bitstudy Board</title>
+
+    <!-- common.css는 공통 배치와 버튼, board.css는 게시판, auth.css는 회원 화면에 사용함 -->
+    <link href="/css/common.css" rel="stylesheet"/>
+    <link href="/css/board.css" rel="stylesheet"/>
+    <link href="/css/auth.css" rel="stylesheet"/>
+  </head>
+  <body>
+
+    <!--
+      ============================================================
+      상단 메뉴와 로그인 상태
+      ============================================================
+    -->
+
+    <!--
+      처음에는 로그인과 회원가입 링크를 표시하고 로그아웃 버튼은 숨김
+      nav.js가 로그인 상태를 확인한 뒤 회원 이름과 메뉴를 변경함
+    -->
+    <header class="top">
+      <a class="logo" href="/index.html">BITSTUDY <span>BOARD</span></a>
+      <nav>
+        <a href="/posts.html">게시판</a>
+        <a href="/signup.html">회원가입</a>
+        <a href="/login.html" id="login-link">로그인</a>
+        <span id="nav-user"></span>
+        <button class="link hidden" id="logout-btn" type="button">로그아웃</button>
+      </nav>
+    </header>
+
+    <!--
+      ============================================================
+      게시판과 회원가입 화면으로 이동
+      ============================================================
+    -->
+
+    <!-- 로그인하지 않은 상태로 /posts.html에 접근하면 서버의 로그인 필터가 /login.html로 이동시킴 -->
+    <main class="wrap">
+      <section class="hero">
+        <div class="eyebrow">
+          SPRING BOOT PRACTICE
+        </div>
+        <h1>직접 만드는<br/>실전 게시판</h1>
+        <p>회원가입 후 로그인하면 게시글을 작성하고 댓글로 의견을 나눌 수 있습니다.</p>
+
+        <!--
+          회원가입 링크는 상단 메뉴와 소개 영역에 각각 하나씩 있음
+          로그인한 상태에서는 두 링크를 모두 숨김
+        -->
+        <a class="button" href="/posts.html">게시판 바로가기</a>
+        <a class="button secondary" href="/signup.html">회원가입</a>
+      </section>
+
+      <!-- 회원가입, 로그인, 글 작성 등 게시판에서 사용할 수 있는 기능을 소개하는 영역 -->
+      <section class="card">
+        <h2>Chapter03 게시판 기능</h2>
+        <p>회원가입 · 세션 로그인 · 게시글 작성 · 검색과 페이징 · 댓글</p>
+      </section>
+      <p aria-live="polite" class="notice" id="notice" role="status"></p>
+    </main>
+    <footer>
+      Bitstudy · Chapter03 Spring Boot Backend Lesson
+    </footer>
+
+    <!--
+      ============================================================
+      공통 메뉴 스크립트 연결
+      ============================================================
+    -->
+
+    <!-- type을 module로 지정해 nav.js에서 auth.js의 회원 조회와 로그아웃 함수를 불러와 사용함 -->
+    <script src="/js/common/nav.js" type="module"></script>
+  </body>
+</html>

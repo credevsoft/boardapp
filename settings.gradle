@@ -1,0 +1,27 @@
+// ============================================================
+// Gradle 플러그인 저장소 설정
+// ============================================================
+
+// Gradle은 프로젝트를 빌드할 때 settings.gradle을 먼저 읽음
+// build.gradle에서 선언한 외부 플러그인을 아래 저장소 순서로 조회함
+//
+// mavenCentral()       | Maven Central 저장소
+// gradlePluginPortal() | Gradle 플러그인 포털
+//
+// 예를 들어 Spring Boot 플러그인은 여기서 지정한 저장소에서 찾고
+// 게시판이 사용하는 MySQL 드라이버는 build.gradle의 repositories에서 찾음
+pluginManagement { repositories { mavenCentral(); gradlePluginPortal() } }
+
+
+// ============================================================
+// Gradle 프로젝트 이름 설정
+// ============================================================
+
+// 폴더 이름과 관계없이 Gradle에서 사용할 프로젝트 이름을 chapter03으로 지정함
+//
+// 학생용 폴더 | chapter03
+// 강사용 폴더 | chapter03-lecture
+//
+// 두 프로젝트 모두 build.gradle의 version이 0.0.1-SNAPSHOT이면
+// bootJar 실행 시 build/libs/chapter03-0.0.1-SNAPSHOT.jar가 생성됨
+rootProject.name = 'chapter03'

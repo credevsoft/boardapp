@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<!--
+  ============================================================
+  로그인 화면 설정
+  ============================================================
+-->
+
+<!-- common.css에서 공통 배치를 지정하고 auth.css에서 폼의 너비와 체크박스 모양을 지정함 -->
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>로그인 | Bitstudy Board</title>
+  <link href="/css/common.css" rel="stylesheet"/>
+  <link href="/css/board.css" rel="stylesheet"/>
+  <link href="/css/auth.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- nav.js가 회원 정보를 확인한 뒤 로그인 링크와 로그아웃 버튼의 표시 상태를 변경함 -->
+<header class="top">
+  <a class="logo" href="/index.html">BITSTUDY <span>BOARD</span></a>
+  <nav>
+    <a href="/posts.html">게시판</a>
+    <a href="/signup.html">회원가입</a>
+    <a href="/login.html" id="login-link">로그인</a>
+    <span id="nav-user"></span>
+    <button class="link hidden" id="logout-btn" type="button">로그아웃</button>
+  </nav>
+</header>
+
+<!--
+  ============================================================
+  로그인 정보 입력
+  ============================================================
+-->
+
+<!-- email과 password는 서버의 LoginRequest가 받을 필드명과 일치해야 함 -->
+<main class="wrap">
+  <section class="card narrow">
+    <div class="eyebrow">
+      WELCOME BACK
+    </div>
+    <h1>로그인</h1>
+
+    <!--
+      login.js에서 폼의 submit 이벤트를 처리함
+      이메일은 로그인에 사용할 아이디이므로 자동 완성 항목으로 username을 지정함
+    -->
+    <form id="login-form">
+      <label>
+        이메일
+        <input autocomplete="username" name="email" required="" type="email"/>
+      </label>
+
+      <!-- current-password는 기존 계정의 비밀번호를 입력하는 칸임을 브라우저에 알리는 설정 -->
+      <label>
+        비밀번호
+        <input autocomplete="current-password" name="password" required="" type="password"/>
+      </label>
+
+      <!--
+        아이디 저장은 다음 로그인 때 입력할 이메일만 기억하는 기능
+        name이 없는 체크박스이므로 FormData로 보내는 사용자 정보에는 포함되지 않음
+      -->
+      <label class="remember-id-label">
+        <input id="remember-id" type="checkbox"/>
+        <span>아이디 저장</span>
+      </label>
+
+      <button class="button" type="submit">로그인</button>
+    </form>
+
+    <p>
+      계정이 없으신가요?
+      <a href="/signup.html">회원가입</a>
+    </p>
+  </section>
+
+  <!--
+    로그인에 실패하면 서버가 반환한 오류 메시지를 표시함
+    aria-live의 polite 설정으로 화면 낭독기가 현재 안내를 마친 뒤 변경된 내용을 읽을 수 있음
+  -->
+  <p aria-live="polite" class="notice" id="notice" role="status"></p>
+</main>
+
+<footer>
+  Bitstudy · Chapter03 Spring Boot Backend Lesson
+</footer>
+
+<!--
+  ============================================================
+  로그인 화면의 스크립트 연결
+  ============================================================
+-->
+
+<!--
+  nav.js   | 로그인 상태에 맞춰 공통 메뉴 변경
+  login.js | 로그인 요청과 이메일 저장 여부 처리
+-->
+<script src="/js/common/nav.js" type="module"></script>
+<script src="/js/login.js" type="module"></script>
+</body>
+</html>

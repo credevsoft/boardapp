@@ -1,0 +1,349 @@
+/*
+ * ============================================================
+ * 게시판 전체에 적용할 기본 스타일
+ * ============================================================
+ */
+
+/*
+ * 문서의 기본 글꼴, 글자색, 배경색을 설정함
+ * 사용할 수 있는 글꼴을 앞에서부터 순서대로 찾음
+ */
+:root {
+    font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;
+    color:#202b35;
+    background:#f4f7fb
+}
+
+/*
+ * border-box는 지정한 너비에 안쪽 여백과 테두리를 포함하는 설정
+ * 예를 들어 너비가 100%인 입력란에 좌우 여백과 테두리를 추가해도 지정한 너비를 유지함
+ */
+* {
+    box-sizing:border-box
+}
+
+/* body의 기본 바깥 여백을 제거해 상단 메뉴가 화면 가장자리까지 닿도록 설정함 */
+body {
+    margin:0
+}
+
+/* 일반 링크의 기본 글자색을 지정하고 마우스를 올렸을 때만 밑줄을 표시함 */
+a {
+    color:#245aac;
+    text-decoration:none
+}
+
+a:hover {
+    text-decoration:underline
+}
+
+/*
+ * ============================================================
+ * 상단 메뉴와 본문 영역의 너비
+ * ============================================================
+ */
+
+/*
+ * flex로 로고와 메뉴를 양쪽 끝에 배치하고 세로 가운데에 맞춤
+ * 좌우 안쪽 여백은 24px과 화면 너비에서 1100px을 뺀 값의 절반 중 큰 값을 사용함
+ */
+.top {
+    background:white;
+    box-shadow:0 1px 8px #102a4715;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    padding:19px max(24px,calc((100vw - 1100px)/2))
+}
+
+/* 로고에 굵은 글꼴을 적용하고 안쪽 span에 들어 있는 BOARD의 색상만 별도로 지정함 */
+.logo {
+    font-weight:850;
+    font-size:19px;
+    color:#16365a
+}
+
+.logo span {
+    color:#5480b0
+}
+
+/* 메뉴를 가로로 배열하고 공간이 부족하면 다음 줄로 넘김 */
+.top nav {
+    display:flex;
+    gap:20px;
+    align-items:center;
+    flex-wrap:wrap
+}
+
+/*
+ * 본문은 최대 1100px로 제한하고 좌우의 바깥 여백을 자동으로 맞춰 가운데 배치함
+ * 최소 높이인 65vh는 브라우저 화면 높이의 65%에 해당함
+ */
+.wrap {
+    max-width:1100px;
+    margin:36px auto;
+    min-height:65vh;
+    padding:0 24px
+}
+
+/* 하단 안내 문구는 본문보다 작은 글자로 가운데 정렬함 */
+footer {
+    text-align:center;
+    padding:28px;
+    color:#8291a3;
+    font-size:13px
+}
+
+/*
+ * ============================================================
+ * 공통 콘텐츠 영역과 제목
+ * ============================================================
+ */
+
+/* card는 회원가입 폼, 게시글 본문, 댓글처럼 흰색 배경으로 구분할 영역에 공통으로 사용함 */
+.card {
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:13px;
+    padding:28px;
+    margin-bottom:24px;
+    box-shadow:0 8px 22px #152f4e08
+}
+
+/* h1은 화면 제목, h2는 각 영역의 제목에 사용하고 글자 크기로 단계를 구분함 */
+h1 {
+    font-size:30px;
+    letter-spacing:-1px
+}
+
+h2 {
+    font-size:21px
+}
+
+/* 큰 제목 위의 짧은 문구에 작은 글꼴과 넓은 글자 간격을 적용함 */
+.eyebrow {
+    color:#4872a1;
+    font-size:12px;
+    font-weight:750;
+    letter-spacing:1.7px
+}
+
+/*
+ * ============================================================
+ * 버튼의 기본 모양과 용도별 설정
+ * ============================================================
+ */
+
+/*
+ * 링크와 버튼에 button 클래스를 지정해 같은 모양으로 표시함
+ * inline-flex를 사용해 안쪽 문구를 가로와 세로 가운데에 배치함
+ */
+.button {
+    background:#225ca0;
+    color:white!important;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:7px;
+    border:1px solid #225ca0;
+    padding:11px 18px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer
+}
+
+/* 버튼에 마우스를 올리면 배경색을 어둡게 변경하고 일반 링크의 밑줄은 제거함 */
+.button:hover {
+    text-decoration:none;
+    background:#15467e
+}
+
+/*
+ * .button.secondary는 button과 secondary 클래스를 동시에 가진 요소를 선택함
+ * 예를 들어 목록으로 이동하는 링크는 secondary, 삭제 버튼은 danger를 함께 사용함
+ */
+.button.secondary {
+    background:white;
+    color:#225ca0!important
+}
+
+.button.danger {
+    background:#b63a45;
+    border-color:#b63a45
+}
+
+/* 로그아웃과 댓글 수정 버튼은 테두리와 배경을 제거해 텍스트 링크처럼 표시함 */
+.link {
+    border:0;
+    background:transparent;
+    color:#245aac;
+    cursor:pointer;
+    font:inherit
+}
+
+/*
+ * ============================================================
+ * 로그인 상태와 처리 결과 표시
+ * ============================================================
+ */
+
+/* nav.js에서 hidden 클래스를 추가하면 메뉴를 숨기고 제거하면 다시 표시함 */
+.hidden {
+    display:none!important
+}
+
+/* 안내 문구의 기본 색상은 오류 표시용이며 notice 함수가 ok 클래스를 추가하면 성공 색상으로 변경함 */
+.notice {
+    white-space:pre-wrap;
+    color:#b23436;
+    min-height:24px;
+    font-size:14px
+}
+
+.notice.ok {
+    color:#196b45
+}
+
+/*
+ * ============================================================
+ * 화면 제목과 입력 폼 정렬
+ * ============================================================
+ */
+
+/* 페이지 제목과 글쓰기 또는 목록 버튼을 양쪽 끝에 배치함 */
+.heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin:0 0 20px
+}
+
+/* label의 설명과 입력란을 위아래로 배치하고 두 요소 사이의 간격은 8px로 설정함 */
+label {
+    display:grid;
+    gap:8px;
+    margin-bottom:17px;
+    font-weight:650;
+    font-size:14px
+}
+
+/* 한 줄 입력란, 선택 상자, 여러 줄 입력란에 같은 테두리와 안쪽 여백을 적용함 */
+input,select,textarea {
+    font:inherit;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    padding:11px 12px;
+    width:100%;
+    background:white
+}
+
+/* 마우스나 Tab 키로 입력란에 초점이 이동하면 테두리 바깥에 윤곽선을 표시함 */
+input:focus,textarea:focus,select:focus {
+    outline:2px solid #a8cef5
+}
+
+/* textarea는 사용자가 높이만 조절할 수 있도록 설정함 */
+textarea {
+    resize:vertical
+}
+
+/* JavaScript에서 disabled를 설정한 버튼은 투명도와 커서를 바꿔 비활성 상태를 표시함 */
+button:disabled {
+    opacity:.45;
+    cursor:not-allowed
+}
+
+/* 게시글의 작성 정보는 본문보다 작은 글씨로 표시하고 수정과 삭제 버튼은 오른쪽에 정렬함 */
+.meta {
+    color:#708294;
+    font-size:13px
+}
+
+.right {
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:20px
+}
+
+/*
+ * ============================================================
+ * 홈 화면의 소개 영역
+ * ============================================================
+ */
+
+/* 그라데이션 배경에 밝은 글자색을 적용하고 소개 영역의 제목만 더 크게 표시함 */
+.hero {
+    border-radius:18px;
+    padding:62px 50px;
+    background:linear-gradient(110deg,#163957,#2b6493);
+    color:white;
+    margin-bottom:24px
+}
+
+.hero h1 {
+    font-size:44px
+}
+
+/* 긴 소개 문구가 한 줄에 지나치게 길게 이어지지 않도록 문단 너비를 최대 610px로 제한함 */
+.hero p {
+    max-width:610px;
+    line-height:1.8
+}
+
+.hero .eyebrow {
+    color:#a3d4ff
+}
+
+/* 홈 화면의 어두운 배경에서도 링크와 버튼을 구분할 수 있도록 소개 영역 안의 색상을 다시 지정함 */
+.hero .button {
+    background:white;
+    border-color:white;
+    color:#164877!important
+}
+
+.hero .button.secondary {
+    background:transparent;
+    color:white!important;
+    border-color:#779bbb
+}
+
+/*
+ * ============================================================
+ * 화면 너비가 700px 이하일 때의 배치
+ * ============================================================
+ */
+
+/*
+ * 로고와 메뉴를 위아래로 배치하고 본문과 카드의 좌우 여백을 줄임
+ * 홈 소개 영역의 안쪽 여백과 제목 크기도 작은 화면에 맞춰 변경함
+ */
+@media(max-width:700px) {
+    .top {
+        padding:15px 18px;
+        flex-direction:column
+    }
+
+    .wrap {
+        margin:20px auto;
+        padding:0 15px
+    }
+
+    .card {
+        padding:18px
+    }
+
+    .hero {
+        padding:35px 22px
+    }
+
+    .hero h1 {
+        font-size:32px
+    }
+
+    .heading {
+        align-items:flex-start
+    }
+}

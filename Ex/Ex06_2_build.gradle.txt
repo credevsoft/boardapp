@@ -1,0 +1,133 @@
+// 강사용 경로  chapter03-lecture/build.gradle
+// 학생용 경로  chapter03/build.gradle
+
+// ============================================================
+// Gradle 플러그인 설정
+// ============================================================
+
+// 빌드에 사용할 작업을 플러그인으로 추가함
+// Ex06에서 PC로 빌드할 때와 Ex08의 Dockerfile에서 빌드할 때 같은 설정을 사용함
+plugins {
+
+    // Java 소스의 컴파일, 테스트, JAR 생성 작업을 추가함
+    // 예를 들어 compileJava는 .java 파일을 .class 파일로 변환함
+    id 'java'
+
+    // Spring Boot 3.5.16 플러그인 적용
+    // bootJar는 게시판 코드와 실행에 필요한 라이브러리를 하나의 실행용 JAR로 묶음
+    id 'org.springframework.boot' version '3.5.16'
+}
+
+
+// ============================================================
+// 프로젝트 정보와 라이브러리 저장소 설정
+// ============================================================
+
+// 프로젝트가 속한 조직을 식별하는 그룹명
+group = 'com.bitstudy'
+
+// 게시판의 버전 설정
+// SNAPSHOT은 개발 중인 버전을 표시할 때 사용함
+//
+// settings.gradle의 프로젝트 이름 | chapter03
+// build.gradle의 프로젝트 버전    | 0.0.1-SNAPSHOT
+// bootJar로 생성할 파일           | build/libs/chapter03-0.0.1-SNAPSHOT.jar
+//
+// 이름이나 버전을 변경하면 Ex08의 Dockerfile에서 복사할 파일명도 확인해야 함
+version = '0.0.1-SNAPSHOT'
+
+// dependencies에 선언한 라이브러리를 Maven Central에서 조회
+// 예를 들어 MySQL에 접속할 때 필요한 JDBC 드라이버를 여기서 내려받음
+repositories { mavenCentral() }
+
+
+// ============================================================
+// Java 컴파일 설정
+// ============================================================
+
+// 게시판 소스와 테스트 소스를 컴파일할 때 아래 설정을 공통으로 적용함
+tasks.withType(JavaCompile).configureEach {
+
+    // Java 17에서 사용할 수 있는 문법과 표준 API를 기준으로 컴파일함
+    // Ex08의 Dockerfile에서도 빌드에는 JDK 17, 실행에는 JRE 17을 사용함
+    options.release = 17
+
+    // 한글이 포함된 Java 소스 파일을 UTF-8로 읽도록 설정
+    options.encoding = 'UTF-8'
+
+    // 컴파일한 .class 파일에 메서드의 매개변수 이름을 남김
+    // 예를 들어 Spring이 요청의 id 값을 같은 이름의 매개변수에 연결할 때 사용함
+    options.compilerArgs += ['-parameters']
+}
+
+
+// ============================================================
+// 게시판에서 사용할 라이브러리 설정
+// ============================================================
+
+// 라이브러리가 필요한 시점에 따라 구분함
+// ------------------------------------------------------------
+// 구분               | 사용 시점
+// ------------------------------------------------------------
+// implementation     | 게시판 소스를 컴파일할 때와 게시판을 실행할 때
+// runtimeOnly        | 게시판을 실행할 때
+// testImplementation | 테스트 소스를 컴파일할 때와 테스트를 실행할 때
+// testRuntimeOnly    | 테스트를 실행할 때
+dependencies {
+
+    // BOM은 함께 사용할 라이브러리의 권장 버전을 모아 둔 목록
+    // Spring Boot 플러그인 버전에 맞는 BOM을 불러와 적용함
+    // 아래에서 이 목록에 포함된 라이브러리는 버전 번호를 생략할 수 있음
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+
+    // HTTP 요청을 처리할 Spring MVC와 내장 Tomcat을 포함함
+    // Ex11에서 Nginx를 거쳐 들어온 요청도 app 안의 Tomcat이 받음
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 회원가입이나 게시글 작성 시 입력한 값이 유효한지 검사할 때 사용함
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // JPA의 Entity와 Repository를 이용해 회원, 게시글, 댓글 등을 저장하고 조회함
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 회원가입 시 비밀번호를 해시로 저장하고 로그인 시 입력값과 비교할 때 사용함
+    // 로그인 처리와 세션 관리는 게시판 코드에서 담당함
+    implementation 'org.springframework.security:spring-security-crypto'
+
+    // 실행 중인 게시판이 MySQL에 접속할 때 사용하는 JDBC 드라이버
+    // MySQL 서버는 Ex04의 db 컨테이너에서 별도로 실행함
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+
+    // ============================================================
+    // 테스트용 라이브러리 설정
+    // ============================================================
+
+    // BoardIntegrationTest에서 JUnit으로 테스트를 작성하고 결과를 확인할 때 사용함
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // 테스트를 실행하는 동안 메모리에 H2 데이터베이스를 생성함
+    // 따라서 db 컨테이너를 실행하기 전에도 게시판의 저장과 조회를 테스트할 수 있음
+    // Docker의 MySQL에 실제로 연결되는지는 Ex09에서 app을 실행한 뒤 확인함
+    testRuntimeOnly 'com.h2database:h2'
+
+    // 테스트를 찾아 실행하는 JUnit Platform 런처를 추가함
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+
+// ============================================================
+// JUnit 테스트 실행 설정
+// ============================================================
+
+// Gradle의 test 작업에서 JUnit Platform을 사용하도록 설정
+//
+// Ex06 선택 실습에서 JDK 17이 설치된 PC의 PowerShell로 실행할 명령
+// .\gradlew.bat clean test bootJar
+//
+// clean   | 이전 빌드 결과가 저장된 build 폴더를 삭제함
+// test    | 자동 테스트를 실행하고 build/reports/tests/test/index.html에 결과를 기록함
+// bootJar | build/libs 폴더에 실행용 JAR를 생성함
+//
+// Ex08에서는 Docker 이미지 안에서 test와 bootJar를 실행하므로 PC에서 미리 빌드할 필요가 없음
+tasks.named('test') { useJUnitPlatform() }

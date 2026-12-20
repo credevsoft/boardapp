@@ -1,0 +1,53 @@
+/*
+ * ============================================================
+ * 회원가입과 로그인 폼의 공통 너비
+ * ============================================================
+ */
+
+/*
+ * 최대 너비는 490px로 제한하고 좌우 여백을 자동으로 계산해 가운데 배치함
+ * 화면이 좁아지면 부모 영역 안에서 함께 줄어듦
+ */
+.narrow {
+    max-width:490px;
+    margin:50px auto
+}
+
+/* narrow 안의 제출 버튼은 폼의 가로 공간 전체를 사용함 */
+.narrow button[type=submit] {
+    width:100%;
+    margin:8px 0 18px
+}
+
+/*
+ * ============================================================
+ * 아이디 저장 항목 배치
+ * ============================================================
+ */
+
+/*
+ * common.css의 일반 label은 설명과 입력란을 위아래로 배치함
+ * 아이디 저장 항목은 flex로 변경해 체크박스와 설명을 한 줄에 배치함
+ */
+.remember-id-label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: fit-content;
+    cursor: pointer;
+}
+
+/*
+ * 일반 입력란의 너비와 여백이 적용되지 않도록 체크박스는 가로와 세로를 16px로 설정함
+ * flex-shrink를 0으로 지정해 공간이 부족해도 체크박스 크기를 유지함
+ */
+.remember-id-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: #265d9f;
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <!--
+    ============================================================
+    게시글 작성과 수정 화면의 공통 설정
+    ============================================================
+  -->
+
+  <!-- 새 글을 작성할 때와 기존 글을 수정할 때 같은 HTML 파일을 사용함 -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>게시글 작성 | Bitstudy Board</title>
+    <link href="/css/common.css" rel="stylesheet"/>
+    <link href="/css/board.css" rel="stylesheet"/>
+    <link href="/css/auth.css" rel="stylesheet"/>
+  </head>
+  <body>
+
+    <!-- nav.js가 현재 로그인한 회원을 조회해 상단 메뉴에 이름을 표시함 -->
+    <header class="top">
+      <a class="logo" href="/index.html">BITSTUDY <span>BOARD</span></a>
+      <nav>
+        <a href="/posts.html">게시판</a>
+        <a href="/signup.html">회원가입</a>
+        <a href="/login.html" id="login-link">로그인</a>
+        <span id="nav-user"></span>
+        <button class="link hidden" id="logout-btn" type="button">로그아웃</button>
+      </nav>
+    </header>
+
+    <!--
+      ============================================================
+      게시글 입력 폼
+      ============================================================
+    -->
+
+    <!-- 주소에 글 번호가 있으면 post-form.js가 화면 제목과 제출 버튼 문구를 수정용으로 변경함 -->
+    <main class="wrap">
+      <section class="card">
+        <div class="heading">
+          <h1 id="form-title">새 게시글</h1>
+          <a class="button secondary" href="/posts.html">목록</a>
+        </div>
+
+        <!--
+          입력란의 name인 title과 content는 서버에 보낼 PostRequest의 필드명과 일치함
+          제목은 2자 이상 100자 이하로 입력하도록 설정함
+        -->
+        <form id="post-form">
+          <label>제목<input maxlength="100" minlength="2" name="title" placeholder="제목을 입력하세요" required=""/></label>
+
+          <!--
+            rows는 기본으로 보이는 줄 수, maxlength는 입력할 수 있는 최대 길이
+            예를 들어 rows가 12여도 12줄보다 긴 내용을 입력할 수 있음
+          -->
+          <label>내용<textarea maxlength="5000" name="content" placeholder="내용을 입력하세요" required="" rows="12"></textarea></label>
+          <button class="button" id="submit-btn" type="submit">등록</button>
+        </form>
+      </section>
+
+      <!-- 수정할 글을 조회하거나 입력한 내용을 저장하는 과정에서 발생한 오류를 표시함 -->
+      <p aria-live="polite" class="notice" id="notice" role="status"></p>
+    </main>
+    <footer>
+      Bitstudy · Chapter03 Spring Boot Backend Lesson
+    </footer>
+
+    <!--
+      ============================================================
+      게시글 저장 요청 연결
+      ============================================================
+    -->
+
+    <!-- post-form.js에서 새 글은 POST로 등록하고 기존 글은 글 번호를 포함한 주소로 PUT 요청을 보냄 -->
+    <script src="/js/common/nav.js" type="module"></script>
+    <script src="/js/post-form.js" type="module"></script>
+  </body>
+</html>

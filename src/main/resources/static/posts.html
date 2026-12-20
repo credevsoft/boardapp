@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <!--
+    ============================================================
+    게시글 목록 화면 설정
+    ============================================================
+  -->
+
+  <!-- board.css에서 검색 폼의 배치와 목록 표, 페이지 이동 버튼의 모양을 설정함 -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>게시글 목록 | Bitstudy Board</title>
+    <link href="/css/common.css" rel="stylesheet"/>
+    <link href="/css/board.css" rel="stylesheet"/>
+    <link href="/css/auth.css" rel="stylesheet"/>
+  </head>
+  <body>
+
+    <!-- nav.js가 로그인한 회원의 이름을 표시하고 상단 메뉴를 변경함 -->
+    <header class="top">
+      <a class="logo" href="/index.html">BITSTUDY <span>BOARD</span></a>
+      <nav>
+        <a href="/posts.html">게시판</a>
+        <a href="/signup.html">회원가입</a>
+        <a href="/login.html" id="login-link">로그인</a>
+        <span id="nav-user"></span>
+        <button class="link hidden" id="logout-btn" type="button">로그아웃</button>
+      </nav>
+    </header>
+
+    <!--
+      ============================================================
+      새 글 작성과 검색 조건
+      ============================================================
+    -->
+
+    <!-- 글쓰기 링크에 id를 전달하지 않으므로 post-form.html은 빈 작성 폼으로 열림 -->
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div class="eyebrow">
+            COMMUNITY
+          </div>
+          <h1>게시판</h1>
+        </div>
+        <a class="button" href="/post-form.html">글쓰기</a>
+      </div>
+      <section class="card">
+
+        <!--
+          검색 범위, 검색어, 정렬 기준은 주소의 쿼리 매개변수로 전달함
+          서버에 전송할 값은 화면에 표시된 문구 대신 각 option의 value를 사용함
+
+          예를 들어 제목에서 MySQL을 최신순으로 검색할 때
+          searchType=title&keyword=MySQL&sort=latest
+        -->
+        <form class="filters" id="search-form">
+          <label>검색 범위<select name="searchType"><option value="all">제목+내용</option><option value="title">제목</option><option value="content">내용</option></select></label>
+          <label>검색어<input name="keyword" placeholder="검색어 입력"/></label>
+          <label>정렬<select name="sort"><option value="latest">최신순</option><option value="oldest">오래된순</option></select></label>
+          <button class="button" type="submit">검색</button>
+        </form>
+
+        <!--
+          ============================================================
+          게시글 목록과 페이지 이동
+          ============================================================
+        -->
+
+        <!-- 표가 화면보다 넓어지면 table-scroll 영역 안에서만 가로 스크롤을 사용함 -->
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>번호</th>
+                <th>제목</th>
+                <th>작성자</th>
+                <th>작성일</th>
+              </tr>
+            </thead>
+
+            <!--
+              조회 중에는 네 칸을 합쳐 안내 문구를 표시함
+              응답을 받으면 posts.js가 게시글 한 건마다 행을 추가함
+            -->
+            <tbody id="posts-body">
+              <tr>
+                <td colspan="4">게시글을 불러오는 중입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!--
+          페이지 수는 검색 조건에 따라 달라지므로 서버의 totalPages 값에 맞춰 버튼을 생성함
+          예를 들어 글 105개를 10개씩 표시하면 총 11페이지가 필요함
+        -->
+        <nav aria-label="페이지 이동" class="pagination" id="pages">
+        </nav>
+      </section>
+      <p aria-live="polite" class="notice" id="notice" role="status"></p>
+    </main>
+    <footer>
+      Bitstudy · Chapter03 Spring Boot Backend Lesson
+    </footer>
+
+    <!--
+      ============================================================
+      게시글 목록 조회 연결
+      ============================================================
+    -->
+
+    <!-- posts.js가 현재 주소의 검색 조건을 읽고 GET /api/posts로 첫 목록을 조회함 -->
+    <script src="/js/common/nav.js" type="module"></script>
+    <script src="/js/posts.js" type="module"></script>
+  </body>
+</html>

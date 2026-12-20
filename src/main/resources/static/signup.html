@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <!--
+    ============================================================
+    회원가입 화면 설정
+    ============================================================
+  -->
+
+  <!-- 로그인 화면과 같은 공통 스타일을 사용하며 narrow 클래스로 폼의 최대 너비를 제한함 -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>회원가입 | Bitstudy Board</title>
+    <link href="/css/common.css" rel="stylesheet"/>
+    <link href="/css/board.css" rel="stylesheet"/>
+    <link href="/css/auth.css" rel="stylesheet"/>
+  </head>
+  <body>
+
+    <!-- 상단 메뉴에 현재 회원의 이름을 넣고 로그인 상태에 따라 로그아웃 버튼을 표시함 -->
+    <header class="top">
+      <a class="logo" href="/index.html">BITSTUDY <span>BOARD</span></a>
+      <nav>
+        <a href="/posts.html">게시판</a>
+        <a href="/signup.html">회원가입</a>
+        <a href="/login.html" id="login-link">로그인</a>
+        <span id="nav-user"></span>
+        <button class="link hidden" id="logout-btn" type="button">로그아웃</button>
+      </nav>
+    </header>
+
+    <!--
+      ============================================================
+      회원가입 입력 항목
+      ============================================================
+    -->
+
+    <!-- 가입 요청에 필요한 이름, 이메일, 비밀번호를 한 폼에서 입력받음 -->
+    <main class="wrap">
+      <section class="card narrow">
+        <div class="eyebrow">
+          CREATE ACCOUNT
+        </div>
+        <h1>회원가입</h1>
+
+        <!--
+          입력란의 name은 JSON으로 전송할 때 사용하는 키이며 SignupRequest의 필드명에 대응함
+          이름은 최대 50자, 이메일은 최대 200자로 입력 길이를 제한함
+        -->
+        <form id="signup-form">
+          <label>이름<input autocomplete="name" maxlength="50" name="name" placeholder="이름" required=""/></label>
+          <label>이메일<input autocomplete="email" maxlength="200" name="email" placeholder="name@example.com" required="" type="email"/></label>
+
+          <!--
+            maxlength는 UTF-8 바이트 수를 검사하지 않으므로 signup.js에서 72바이트 제한을 별도로 확인함
+            aria-describedby로 비밀번호 입력란과 아래의 길이 안내 문구를 연결함
+          -->
+          <label>비밀번호<input autocomplete="new-password" maxlength="72" minlength="8" name="password" placeholder="8~72자" required="" type="password" aria-describedby="password-guide"/>
+            <small id="password-guide">앞뒤 공백을 제외하고 8~72자로 입력하세요. 공백을 포함한 전체 비밀번호는 UTF-8 기준 72바이트까지 가능합니다.</small>
+          </label>
+          <button class="button" type="submit">회원가입</button>
+        </form>
+        <p>이미 계정이 있으신가요? <a href="/login.html">로그인</a></p>
+      </section>
+
+      <!-- 입력값 검증 또는 회원 등록에 실패했을 때 안내 메시지를 표시할 영역 -->
+      <p aria-live="polite" class="notice" id="notice" role="status"></p>
+    </main>
+    <footer>
+      Bitstudy · Chapter03 Spring Boot Backend Lesson
+    </footer>
+
+    <!--
+      ============================================================
+      가입 요청 연결
+      ============================================================
+    -->
+
+    <!-- signup.js에서 제출한 값을 읽어 POST /api/users로 보내고 등록이 끝나면 홈으로 이동함 -->
+    <script src="/js/common/nav.js" type="module"></script>
+    <script src="/js/signup.js" type="module"></script>
+  </body>
+</html>

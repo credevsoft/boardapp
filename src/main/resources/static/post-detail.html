@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <!--
+    ============================================================
+    게시글 상세 화면 설정
+    ============================================================
+  -->
+
+  <!-- board.css에서 글과 댓글의 표시 형식을, common.css에서 공통 버튼과 안내 문구를 설정함 -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>게시글 상세 | Bitstudy Board</title>
+    <link href="/css/common.css" rel="stylesheet"/>
+    <link href="/css/board.css" rel="stylesheet"/>
+    <link href="/css/auth.css" rel="stylesheet"/>
+  </head>
+  <body>
+
+    <!-- nav.js에서 현재 회원을 조회해 상단의 nav-user에 이름을 표시함 -->
+    <header class="top">
+      <a class="logo" href="/index.html">BITSTUDY <span>BOARD</span></a>
+      <nav>
+        <a href="/posts.html">게시판</a>
+        <a href="/signup.html">회원가입</a>
+        <a href="/login.html" id="login-link">로그인</a>
+        <span id="nav-user"></span>
+        <button class="link hidden" id="logout-btn" type="button">로그아웃</button>
+      </nav>
+    </header>
+
+    <!--
+      ============================================================
+      목록 복귀와 게시글 표시
+      ============================================================
+    -->
+
+    <!-- post-detail.js가 목록으로 링크에 이전 검색 조건과 페이지 번호를 추가함 -->
+    <main class="wrap">
+      <div class="heading">
+        <h1>게시글 상세</h1>
+        <a class="button secondary" href="/posts.html">목록으로</a>
+      </div>
+
+      <!--
+        게시글을 조회하기 전에는 제목 위치에 안내 문구를 표시함
+        조회가 끝나면 글 제목, 작성 정보, 본문을 각각의 id에 맞춰 채움
+      -->
+      <article class="card">
+        <h2 id="post-title">게시글을 불러오는 중입니다.</h2>
+        <p class="meta" id="post-meta"></p>
+        <div class="post-content" id="post-content">
+        </div>
+
+        <!-- 로그인한 회원이 글 작성자일 때만 수정 링크와 삭제 버튼을 추가하는 영역 -->
+        <div class="right" id="post-actions">
+        </div>
+      </article>
+
+      <!--
+        ============================================================
+        댓글 작성과 목록 표시
+        ============================================================
+      -->
+
+      <!-- 댓글을 작성하거나 수정하면 현재 게시글은 유지하고 댓글 목록만 다시 조회함 -->
+      <section class="card">
+        <h2>댓글</h2>
+
+        <!--
+          글을 읽기 전에는 hidden으로 댓글 작성란을 숨김
+          정상 조회 후에만 작성할 수 있으며 입력 내용은 최대 1,000자로 제한함
+        -->
+        <form id="comment-form" hidden>
+          <label>댓글 내용<textarea maxlength="1000" name="content" placeholder="댓글을 작성하세요" required="" rows="3"></textarea></label>
+          <button class="button" type="submit">댓글 등록</button>
+        </form>
+
+        <!-- loadComments 함수에서 조회한 댓글을 순서대로 추가할 영역 -->
+        <div id="comments">
+        </div>
+      </section>
+      <p aria-live="polite" class="notice" id="notice" role="status"></p>
+    </main>
+    <footer>
+      Bitstudy · Chapter03 Spring Boot Backend Lesson
+    </footer>
+
+    <!--
+      ============================================================
+      게시글과 댓글 요청 연결
+      ============================================================
+    -->
+
+    <!--
+      post-detail.js에서 글 번호로 게시글과 댓글 목록을 조회함
+      개별 댓글을 수정하거나 삭제할 때는 해당 댓글 번호를 사용함
+    -->
+    <script src="/js/common/nav.js" type="module"></script>
+    <script src="/js/post-detail.js" type="module"></script>
+  </body>
+</html>
